@@ -11,6 +11,9 @@ one packet of instant noodles into a restaurant-grade bowl.
 
 import os
 
+MAX_CHARS = 180
+MIN_CHARS = 1
+
 SENTENCE = (
     "Drop a jammy six-minute egg into the steaming bowl and let its "
     "golden yolk melt through the noodles, turning the cheap packet "
@@ -22,9 +25,11 @@ def main():
     text = SENTENCE.strip()
     if not text or text.isspace():
         raise ValueError("entry must not be empty or whitespace only")
-    if not 1 <= len(text) <= 180:
+    if not MIN_CHARS <= len(text) <= MAX_CHARS:
         raise ValueError(f"entry length {len(text)} outside 1-180")
     text.encode("utf-8")
+    if text != text.strip() or "\n" in text:
+        raise ValueError("entry must be a single line with no edge whitespace")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(text)
